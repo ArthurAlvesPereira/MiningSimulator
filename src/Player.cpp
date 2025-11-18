@@ -1,36 +1,36 @@
 #include "Player.h"
-#include <math.h> // Para seno/cosseno se precisar depois
+#include <math.h>
 
 Player::Player() {
-    // Começa no centro
-    x = 0.0f;
-    z = 0.0f;
+    x = 1.0f; 
+    z = 1.0f;
     angle = 0.0f;
 }
 
-void Player::move(float dx, float dz) {
-    x += dx;
-    z += dz;
-}
-
 void Player::draw() {
-    glPushMatrix(); // Salva a matriz atual
-        
-        // Move o jogador para a posição X, Z dele
+    glPushMatrix();
         glTranslatef(x, 0.0, z);
         
-        // --- Desenho do Corpo (Cubo Azul) ---
-        glColor3f(0.0, 0.0, 1.0); // Azul
-        glTranslatef(0.0, 0.5, 0.0); // Levanta metade do tamanho para ficar no chão
-        glutSolidCube(1.0);
+        // Corpo
+        glColor3f(0.0, 0.0, 1.0);
+        glTranslatef(0.0, 0.5, 0.0);
+        glutSolidCube(0.6); 
 
-        // --- Desenho da Cabeça (Esfera Branca) ---
-        // Hierarquia simples: A cabeça é desenhada relativa ao corpo
-        glColor3f(1.0, 1.0, 1.0); // Branco
-        glTranslatef(0.0, 0.8, 0.0); // Sobe mais um pouco
-        glutSolidSphere(0.3, 20, 20); // Raio 0.3
+        // Cabeça
+        glColor3f(1.0, 1.0, 1.0);
+        glTranslatef(0.0, 0.6, 0.0);
+        glutSolidSphere(0.2, 20, 20);
+    glPopMatrix();
+}
 
-        // --- (Futuro) Aqui desenharemos o braço ---
+// AQUI A MUDANÇA: Recebe o map e checa colisão
+void Player::move(float dx, float dz, Map &map) {
+    float novaX = x + dx;
+    float novaZ = z + dz;
 
-    glPopMatrix(); // Restaura a matriz (para não afetar o resto do mundo)
+    // Só anda se o mapa disser que é "walkable" (andável)
+    if (map.isWalkable(novaX, novaZ)) {
+        x = novaX;
+        z = novaZ;
+    }
 }

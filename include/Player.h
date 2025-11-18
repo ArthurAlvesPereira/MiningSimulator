@@ -2,22 +2,19 @@
 #define PLAYER_H
 
 #include <GL/glut.h>
+#include "Map.h" // <--- IMPORTANTE: Incluir o Map.h aqui
 
 class Player {
 public:
-    // Posição do jogador no mundo (X, Z)
-    // Y não precisa pois ele anda no chão
     float x, z;
-    
-    // Rotação (para onde ele está olhando)
     float angle;
 
-    // Construtor
     Player();
 
-    // Funções
     void draw();
-    void move(float dx, float dz);
+    
+    // ATENÇÃO AQUI: Adicionamos "Map &map"
+    void move(float dx, float dz, Map &map); 
 };
 
 #endif
