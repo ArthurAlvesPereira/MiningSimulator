@@ -4,7 +4,7 @@ CXXFLAGS = -I include -Wall -O2
 LDFLAGS  = -L lib -lfreeglut -lopengl32 -lglu32 -static
 
 # --- Arquivos e Diretórios ---
-SRC      = src/main.cpp src/Player.cpp src/Map.cpp
+SRC      = src/main.cpp src/Player.cpp src/Map.cpp src/Menu.cpp src/Hotbar.cpp
 TARGET   = bin/jogo.exe
 
 # --- Regras ---
